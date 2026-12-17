@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Subscription | SubTrack</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="form-page">
+
+    <div class="form-container">
+
+        <div class="form-header">
+
+            <h1>Add Subscription</h1>
+
+            <p>Enter the details of your subscription.</p>
+
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('add') }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label for="name">Subscription Name</label>
+
+            <input type="text"
+                   id="name"
+                   name="name"
+                   placeholder="e.g. Netflix"
+                   required>
+
+
+            <label for="category">Category</label>
+
+            <select id="category" name="category" required>
+
+                <option value="">Select Category</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Music">Music</option>
+                <option value="Software">Software</option>
+                <option value="Education">Education</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+
+            <label for="amount">Amount (₹)</label>
+
+            <input type="number"
+                   id="amount"
+                   name="amount"
+                   step="0.01"
+                   min="0.01"
+                   placeholder="Enter amount"
+                   required>
+
+
+            <label for="billing_cycle">Billing Cycle</label>
+
+            <select id="billing_cycle"
+                    name="billing_cycle"
+                    required>
+
+                <option value="">Select Billing Cycle</option>
+                <option value="Daily">Daily</option>
+                <option value="Weekly">Weekly</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Yearly">Yearly</option>
+
+            </select>
+
+
+            <label for="start_date">Start Date</label>
+
+            <input type="date"
+                   id="start_date"
+                   name="start_date"
+                   required>
+
+
+            <label for="payment_method">Payment Method</label>
+
+            <select id="payment_method"
+                    name="payment_method"
+                    required>
+
+                <option value="">Select Payment Method</option>
+                <option value="UPI">UPI</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Net Banking">Net Banking</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+
+            <label for="status">Status</label>
+
+            <select id="status" name="status" required>
+
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+
+            </select>
+
+
+            <div class="form-buttons">
+
+                <button type="submit" class="primary-button">
+                    Save Subscription
+                </button>
+
+                <a href="{{ url_for('home') }}"
+                   class="cancel-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

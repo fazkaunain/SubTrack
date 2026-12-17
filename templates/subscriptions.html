@@ -1,0 +1,172 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Subscriptions | SubTrack{% endblock %}
+
+{% block content %}
+
+<header class="top-header">
+
+    <div>
+        <h1>My Subscriptions</h1>
+        <p>View and manage all your subscriptions.</p>
+    </div>
+
+    <a href="{{ url_for('add') }}" class="primary-button">
+        + Add Subscription
+    </a>
+
+</header>
+
+
+<section class="content-section">
+
+    <form method="GET"
+          action="{{ url_for('my_subscriptions') }}"
+          class="filter-form">
+
+        <input type="text"
+               name="search"
+               placeholder="Search subscriptions..."
+               value="{{ search }}">
+
+        <select name="category">
+
+            <option value="">All Categories</option>
+
+            {% for item in categories %}
+
+                <option value="{{ item }}"
+                    {% if selected_category == item %}
+                        selected
+                    {% endif %}>
+                    {{ item }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <select name="status">
+
+            <option value="">All Statuses</option>
+
+            <option value="Active"
+                {% if selected_status == "Active" %}
+                    selected
+                {% endif %}>
+                Active
+            </option>
+
+            <option value="Inactive"
+                {% if selected_status == "Inactive" %}
+                    selected
+                {% endif %}>
+                Inactive
+            </option>
+
+        </select>
+
+        <button type="submit" class="filter-button">
+            Apply
+        </button>
+
+        <a href="{{ url_for('my_subscriptions') }}"
+           class="reset-button">
+            Reset
+        </a>
+
+    </form>
+
+
+    {% if subscriptions %}
+
+        <div class="subscription-list">
+
+            {% for sub in subscriptions %}
+
+                <div class="subscription-card">
+
+                    <div class="subscription-info">
+
+                        <h3>{{ sub["name"] }}</h3>
+
+                        <p>
+                            {{ sub["category"] }}
+                            · {{ sub["billing_cycle"] }}
+                        </p>
+
+                        <p>
+                            Payment: {{ sub["payment_method"] }}
+                        </p>
+
+                        <p>
+                            Renewal: {{ sub["renewal_date"] }}
+                        </p>
+
+                    </div>
+
+                    <div class="subscription-actions">
+
+                        <h3>₹{{ "%.2f"|format(sub["amount"]) }}</h3>
+
+                        <span class="status-badge
+                            {% if sub['status'] == 'Active' %}
+                                active
+                            {% else %}
+                                inactive
+                            {% endif %}">
+                            {{ sub["status"] }}
+                        </span>
+
+                        <div class="action-buttons">
+
+                            <a href="{{ url_for(
+                                'edit',
+                                subscription_id=sub['id']
+                            ) }}" class="edit-button">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for(
+                                    'delete',
+                                    subscription_id=sub['id']
+                                  ) }}"
+                                  onsubmit="return confirm(
+                                    'Are you sure you want to delete this subscription?'
+                                  );">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <button type="submit"
+                                        class="delete-button">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>No subscriptions found</h3>
+            <p>Add a subscription or change your search filters.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

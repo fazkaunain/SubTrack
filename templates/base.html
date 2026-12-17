@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SubTrack{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <h2 class="sidebar-brand">SubTrack</h2>
+
+        <p class="sidebar-caption">Subscription Manager</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('home') }}"
+               class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('my_subscriptions') }}"
+               class="nav-link {% if request.endpoint == 'my_subscriptions' %}active{% endif %}">
+                My Subscriptions
+            </a>
+
+            <a href="{{ url_for('renewals') }}"
+               class="nav-link {% if request.endpoint == 'renewals' %}active{% endif %}">
+                Renewal Tracker
+            </a>
+
+            <a href="{{ url_for('expenses') }}"
+               class="nav-link {% if request.endpoint == 'expenses' %}active{% endif %}">
+                Expenses
+            </a>
+
+            <a href="{{ url_for('notifications_page') }}"
+               class="nav-link {% if request.endpoint == 'notifications_page' %}active{% endif %}">
+                Notifications
+                <span class="notification-badge">
+                    {{ sidebar_notification_count }}
+                </span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p>Logged in as</p>
+
+            <strong>{{ session["username"] }}</strong>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+
+        <footer class="footer">
+            <p>SubTrack — Subscription and Renewal Tracker</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

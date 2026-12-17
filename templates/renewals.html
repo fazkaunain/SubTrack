@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+
+{% block title %}Renewal Tracker | SubTrack{% endblock %}
+
+{% block content %}
+
+<header class="top-header">
+    <div>
+        <h1>Renewal Tracker</h1>
+        <p>Track subscriptions renewing within the next 30 days.</p>
+    </div>
+</header>
+
+<section class="content-section">
+
+    {% if upcoming %}
+
+        <div class="renewal-list">
+
+            {% for sub in upcoming %}
+
+                <div class="renewal-card">
+
+                    <div>
+                        <h3>{{ sub["name"] }}</h3>
+
+                        <p>Category: {{ sub["category"] }}</p>
+
+                        <p>Renewal Date: {{ sub["renewal_date"] }}</p>
+                    </div>
+
+                    <div class="renewal-details">
+
+                        <h3>₹{{ "%.2f"|format(sub["amount"]) }}</h3>
+
+                        <span class="renewal-badge">
+
+                            {% if sub["days_left"] == 0 %}
+                                Due today
+                            {% else %}
+                                Due in {{ sub["days_left"] }} days
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>No upcoming renewals</h3>
+            <p>No active subscriptions are due within the next 30 days.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

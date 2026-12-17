@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | SubTrack</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <h1 class="brand">SubTrack</h1>
+
+            <h2>Create Your Account</h2>
+
+            <p class="auth-description">
+                Manage your subscriptions in one place.
+            </p>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Registration Form -->
+            <form method="POST" action="{{ url_for('register') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <!-- Username -->
+                <label for="username">Username</label>
+
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="Choose a username"
+                       autocomplete="username"
+                       required>
+
+                <!-- Email -->
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       required>
+
+                <!-- Password -->
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="At least 8 characters"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('password', this)">
+                        Show
+                    </button>
+
+                </div>
+
+                <!-- Confirm Password -->
+                <label for="confirm_password">Confirm Password</label>
+
+                <div class="password-wrapper">
+
+                    <input type="password"
+                           id="confirm_password"
+                           name="confirm_password"
+                           placeholder="Re-enter your password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('confirm_password', this)">
+                        Show
+                    </button>
+
+                </div>
+
+                <!-- Register Button -->
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <!-- Login Link -->
+            <p class="auth-link">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Login here</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Show/Hide Password Function -->
+    <script>
+
+        function togglePassword(fieldId, button) {
+
+            const passwordField = document.getElementById(fieldId);
+
+            if (passwordField.type === "password") {
+
+                passwordField.type = "text";
+                button.textContent = "Hide";
+
+            } else {
+
+                passwordField.type = "password";
+                button.textContent = "Show";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

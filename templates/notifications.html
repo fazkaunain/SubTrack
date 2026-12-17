@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block title %}Notifications | SubTrack{% endblock %}
+
+{% block content %}
+
+<header class="top-header">
+
+    <div>
+        <h1>Notifications</h1>
+        <p>Stay informed about upcoming and overdue renewals.</p>
+    </div>
+
+    <span class="notification-count">
+        {{ notification_count }} Alerts
+    </span>
+
+</header>
+
+
+<section class="content-section">
+
+    {% if notifications %}
+
+        <div class="notification-list">
+
+            {% for sub in notifications %}
+
+                <div class="notification-card">
+
+                    <div>
+                        <h3>{{ sub["name"] }}</h3>
+
+                        <p>
+                            Renewal Date: {{ sub["renewal_date"] }}
+                        </p>
+
+                        <p>
+                            Amount: ₹{{ "%.2f"|format(sub["amount"]) }}
+                        </p>
+                    </div>
+
+                    <div>
+
+                        {% if sub["days_left"] < 0 %}
+
+                            <span class="overdue-badge">
+                                Overdue
+                            </span>
+
+                        {% elif sub["days_left"] == 0 %}
+
+                            <span class="due-badge">
+                                Due Today
+                            </span>
+
+                        {% else %}
+
+                            <span class="due-badge">
+                                Due in {{ sub["days_left"] }} days
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>You're all caught up!</h3>
+            <p>You have no urgent renewal notifications.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

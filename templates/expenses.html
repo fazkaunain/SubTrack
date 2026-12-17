@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block title %}Expenses | SubTrack{% endblock %}
+
+{% block content %}
+
+<header class="top-header">
+    <div>
+        <h1>Expenses</h1>
+        <p>Understand how much you spend on subscriptions.</p>
+    </div>
+</header>
+
+
+<section class="summary-grid">
+
+    <div class="summary-card">
+        <p>Estimated Monthly Expenses</p>
+        <h2>₹{{ "%.2f"|format(monthly_total) }}</h2>
+    </div>
+
+    <div class="summary-card">
+        <p>Estimated Yearly Expenses</p>
+        <h2>₹{{ "%.2f"|format(yearly_total) }}</h2>
+    </div>
+
+</section>
+
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Category-wise Expenses</h2>
+            <p>Monthly equivalent of your active subscriptions.</p>
+        </div>
+    </div>
+
+    {% if category_totals %}
+
+        <div class="expense-list">
+
+            {% for category, amount in category_totals.items() %}
+
+                <div class="expense-row">
+
+                    <strong>{{ category }}</strong>
+
+                    <span>₹{{ "%.2f"|format(amount) }} / month</span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>No expenses to display</h3>
+            <p>Add an active subscription to see your expenses.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
